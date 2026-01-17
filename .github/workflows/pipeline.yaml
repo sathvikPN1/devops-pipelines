@@ -1,0 +1,21 @@
+on:
+  push:
+    branches:[ main ]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    
+  steps:
+  -name: chechout code
+   uses:actions/checkout@v5
+
+   -name: set up nodejs
+   uses:actions/setup-node@v3
+   with:
+    node-version: '16'
+
+    -name: install dependencies
+    run: npm install
+
+    -name: run tests
+    run: node test 
